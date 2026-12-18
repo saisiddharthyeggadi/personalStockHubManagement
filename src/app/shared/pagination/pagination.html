@@ -1,0 +1,46 @@
+@if (pageNumbers().length > 0) {
+  <nav class="pagination" aria-label="ページ送り">
+    <button
+      type="button"
+      aria-label="最初のページ"
+      [disabled]="!canGoPrevious()"
+      (click)="requestPage(1)"
+    >
+      «
+    </button>
+    <button
+      type="button"
+      aria-label="前のページ"
+      [disabled]="!canGoPrevious()"
+      (click)="requestPage(currentPage() - 1)"
+    >
+      ‹
+    </button>
+    @for (page of pageNumbers(); track page) {
+      <button
+        type="button"
+        [class.current]="page === currentPage()"
+        [attr.aria-current]="page === currentPage() ? 'page' : null"
+        (click)="requestPage(page)"
+      >
+        {{ page }}
+      </button>
+    }
+    <button
+      type="button"
+      aria-label="次のページ"
+      [disabled]="!canGoNext()"
+      (click)="requestPage(currentPage() + 1)"
+    >
+      ›
+    </button>
+    <button
+      type="button"
+      aria-label="最後のページ"
+      [disabled]="!canGoNext()"
+      (click)="requestPage(totalPages())"
+    >
+      »
+    </button>
+  </nav>
+}

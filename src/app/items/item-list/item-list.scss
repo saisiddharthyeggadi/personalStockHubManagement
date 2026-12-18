@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+.panel {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.filter-row,
+.filter-actions,
+.status-filters,
+.results-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-row > input {
+  flex: 0 1 260px;
+  min-width: 0;
+}
+
+.filter-row > input,
+select,
+.button {
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.filter-actions {
+  margin-left: auto;
+}
+
+.filters input[type='checkbox'] {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  vertical-align: middle;
+  appearance: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+.filters input[type='checkbox']:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.filters input[type='checkbox']:checked::after {
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 4px;
+  height: 7px;
+  content: '';
+  border: solid var(--color-text-inverse);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.button.primary {
+  color: var(--color-surface);
+  background: var(--color-primary);
+}
+
+.filter-row input:disabled,
+select:disabled {
+  opacity: 0.7;
+}
+
+.filters :is(input, select, button):disabled {
+  opacity: 1;
+}
+
+.status-filters {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.status-filters > span {
+  font-weight: 700;
+}
+
+.status-filters label {
+  white-space: nowrap;
+}
+
+.results-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.results-heading p {
+  margin: 0;
+}
+
+.request-feedback {
+  margin: 0 0 8px;
+  color: var(--color-text-muted);
+}
+
+.page-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.page-size select:disabled {
+  opacity: 1;
+}

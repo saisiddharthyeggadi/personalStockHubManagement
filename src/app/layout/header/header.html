@@ -1,0 +1,56 @@
+<header class="header">
+  <div class="left">
+    <button
+      type="button"
+      class="icon-button"
+      aria-label="メニューを開閉"
+      (click)="menuToggle.emit()"
+    >
+      ☰
+    </button>
+    <div class="brand">
+      <span class="logo">StockHub</span>
+      <span class="subtitle">倉庫備品管理システム</span>
+    </div>
+  </div>
+
+  <div class="right">
+    <button type="button" class="icon-button bell" aria-label="通知">
+      🔔
+      @if (notificationBadge()) {
+        <span class="bell-badge">{{ notificationBadge() }}</span>
+      }
+    </button>
+
+    <div class="user">
+      <button
+        type="button"
+        class="user-button"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="userMenuOpen()"
+        (click)="toggleUserMenu()"
+      >
+        <span class="avatar">{{ avatarInitial() }}</span>
+        <span class="user-name">{{ user().name }}</span>
+        @if (user().isAdmin) {
+          <span class="role">{{ user().role }}</span>
+        }
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+
+      @if (userMenuOpen()) {
+        <ul class="user-menu" role="menu">
+          <li role="none">
+            <button type="button" role="menuitem">👤 プロフィール</button>
+          </li>
+          <li role="none">
+            <button type="button" role="menuitem">🔑 パスワード変更</button>
+          </li>
+          <li role="none" class="divider">
+            <button type="button" role="menuitem" class="logout">⏻ ログアウト</button>
+          </li>
+        </ul>
+      }
+    </div>
+  </div>
+</header>

@@ -1,0 +1,14 @@
+<nav class="breadcrumbs" aria-label="パンくず">
+  @for (crumb of resolvedBreadcrumbs(); track $index; let last = $last) {
+    <span [class.current]="last">{{ crumb }}</span>
+    @if (!last) {
+      <span class="separator" aria-hidden="true">&gt;</span>
+    }
+  }
+</nav>
+<div class="title-row">
+  <h1>{{ resolvedPageTitle() }}</h1>
+  <div class="actions">
+    <ng-content />
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<app-page-header>
+  <button type="button" class="button">🔍 在庫を探す</button>
+  <button type="button" class="button primary">📄 自分の申請一覧</button>
+</app-page-header>
+
+<section class="kpis" aria-label="KPI">
+  @for (kpi of kpis; track kpi.label) {
+    <app-kpi-card
+      [label]="kpi.label"
+      [value]="kpi.value"
+      [unit]="kpi.unit"
+      [tone]="kpi.tone"
+      [badge]="kpi.badge ?? ''"
+    />
+  }
+</section>
+
+<div class="panels">
+  <section class="panel">
+    <h2>カテゴリ別 在庫状況</h2>
+    <div class="chart-placeholder">グラフ表示エリア（STEP10で実装）</div>
+  </section>
+
+  <section class="panel">
+    <h2>月別 入出庫件数（過去6か月）</h2>
+    <div class="chart-placeholder">グラフ表示エリア（STEP10で実装）</div>
+  </section>
+
+  <section class="panel">
+    <h2>自分の出庫申請</h2>
+    <ul class="requests">
+      @for (request of myRequests; track request.label) {
+        <li [class]="request.tone">
+          <span>{{ request.label }}</span>
+          <strong>{{ request.count }} 件</strong>
+        </li>
+      }
+    </ul>
+    <button type="button" class="link">自分の申請一覧へ →</button>
+  </section>
+</div>
+
+<section class="panel activity">
+  <h2>最近のアクティビティ</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">状態</th>
+        <th scope="col">備品</th>
+        <th scope="col" class="num">数量</th>
+        <th scope="col">申請者</th>
+        <th scope="col">日時</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (activity of activities; track $index) {
+        <tr>
+          <td>
+            <span class="status" [class]="statusClass[activity.status]">{{ activity.status }}</span>
+          </td>
+          <td>{{ activity.itemCode }} {{ activity.itemName }}</td>
+          <td class="num">{{ activity.quantity | quantity: activity.unit }}</td>
+          <td>{{ activity.requester }}</td>
+          <td class="muted">{{ activity.requestedAt }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,58 @@
+<app-page-header>
+  <button class="button primary" type="button" disabled title="新規登録は今後のステップで対応します">
+    ＋ 新規登録
+  </button>
+</app-page-header>
+
+<section class="panel filters" aria-label="検索条件">
+  <div class="filter-row">
+    <input
+      type="text"
+      aria-label="キーワード"
+      placeholder="品目コード・品名・メーカー・規格・棚番"
+      maxlength="50"
+    />
+    <select aria-label="カテゴリ">
+      <option>カテゴリ：すべて</option>
+    </select>
+    <select aria-label="倉庫">
+      <option>倉庫：すべて</option>
+    </select>
+    <div class="filter-actions">
+      <button class="button" type="button">クリア</button>
+      <button class="button primary" type="button"><span aria-hidden="true">🔍</span> 検索</button>
+    </div>
+  </div>
+  <div class="status-filters">
+    <span>在庫状態</span>
+    <label><input type="checkbox" checked /> 適正</label>
+    <label><input type="checkbox" checked /> 在庫少</label>
+    <label><input type="checkbox" checked /> 在庫切れ</label>
+    <label><input type="checkbox" /> 取扱停止の品目も表示する</label>
+  </div>
+</section>
+
+<section class="panel results" aria-label="備品一覧">
+  <div class="results-heading">
+    <p aria-live="polite">全 {{ totalItems() }} 件中 {{ from() }}〜{{ to() }} 件を表示</p>
+    <label class="page-size">表示件数
+      <select aria-label="表示件数">
+        <option>10件</option>
+      </select>
+    </label>
+  </div>
+
+  @if (requestedItemCode(); as itemCode) {
+    <p class="request-feedback" role="status" aria-live="polite">申請対象: {{ itemCode }}</p>
+  }
+
+  <app-item-table [items]="visibleItems()" (requestItem)="handleRequest($event)" />
+
+  @if (totalPages() > 0) {
+    <app-pagination
+      [currentPage]="currentPage()"
+      [totalPages]="totalPages()"
+      (pageChange)="goToPage($event)"
+    />
+  }
+</section>

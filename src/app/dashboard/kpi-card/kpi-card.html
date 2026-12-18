@@ -1,0 +1,12 @@
+<div class="card">
+  <div class="head">
+    <span class="label">{{ label() }}</span>
+    @if (badge()) {
+      <span class="badge">{{ badge() }}</span>
+    }
+  </div>
+  <p class="body">
+    <span class="value">{{ value() }}</span>
+    <span class="unit">{{ unit() }}</span>
+  </p>
+</div>

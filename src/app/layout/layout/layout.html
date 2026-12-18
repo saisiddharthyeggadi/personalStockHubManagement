@@ -1,0 +1,12 @@
+<app-header (menuToggle)="toggleSidebar()" />
+<app-loading-bar />
+<app-toast-region />
+<div class="body">
+  <app-sidebar [open]="sidebarOpen()" />
+  <div class="main">
+    <main class="content">
+      <router-outlet />
+    </main>
+    <app-footer />
+  </div>
+</div>

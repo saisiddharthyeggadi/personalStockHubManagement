@@ -1,0 +1,72 @@
+:host {
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  border-radius: 10px;
+}
+
+.adequate {
+  color: var(--color-status-in-stock-text);
+  background: var(--color-status-in-stock-bg);
+}
+
+.low {
+  color: var(--color-status-low-text);
+  background: var(--color-status-low-bg);
+}
+
+.out {
+  color: var(--color-status-out-text);
+  background: var(--color-status-out-bg);
+}
+
+.discontinued {
+  color: var(--color-status-discontinued-text);
+  background: var(--color-status-discontinued-bg);
+}
+
+.neutral,
+.unknown {
+  color: var(--color-text-muted);
+  background: var(--color-page-bg);
+}
+
+.pending {
+  color: var(--color-warning-contrast-text);
+  background: var(--color-warning-bg);
+}
+
+.approved {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.issued {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.rejected {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.cancelled {
+  color: var(--color-text-muted);
+  background: var(--color-page-bg);
+}
+
+.inbound {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+
+.outbound {
+  color: #9a3412;
+  background: #ffedd5;
+}

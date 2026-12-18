@@ -1,0 +1,38 @@
+<span
+  class="badge"
+  [class.adequate]="tone() === 'adequate'"
+  [class.low]="tone() === 'low'"
+  [class.out]="tone() === 'out'"
+  [class.pending]="tone() === 'pending'"
+  [class.approved]="tone() === 'approved'"
+  [class.issued]="tone() === 'issued'"
+  [class.rejected]="tone() === 'rejected'"
+  [class.cancelled]="tone() === 'cancelled'"
+  [class.inbound]="tone() === 'inbound'"
+  [class.outbound]="tone() === 'outbound'"
+  [class.unknown]="tone() === 'unknown'"
+  [class.discontinued]="tone() === 'discontinued'"
+>
+  @if (tone() === 'discontinued') {
+    取扱停止
+  } @else if (kind() === 'stock') {
+    {{ status() | stockStatusLabel }}
+  } @else if (kind() === 'request') {
+    @switch (status()) {
+      @case ('PENDING') { 承認待ち }
+      @case ('APPROVED') { 出庫待ち }
+      @case ('ISSUED') { 出庫済 }
+      @case ('REJECTED') { 却下 }
+      @case ('CANCELLED') { 取消 }
+      @default { {{ status() }} }
+    }
+  } @else if (kind() === 'movement') {
+    @switch (status()) {
+      @case ('INBOUND') { 入庫 }
+      @case ('OUTBOUND') { 出庫 }
+      @default { {{ status() }} }
+    }
+  } @else {
+    {{ status() }}
+  }
+</span>

@@ -1,0 +1,55 @@
+<div class="table-container">
+  <table aria-label="備品一覧">
+    <thead>
+      <tr>
+        <th scope="col">品目コード <span class="sort-active" aria-hidden="true">▲</span></th>
+        <th scope="col">品名 <span class="sort" aria-hidden="true">↕</span></th>
+        <th scope="col">カテゴリ <span class="sort" aria-hidden="true">↕</span></th>
+        <th scope="col">保管場所（倉庫 / 棚番） <span class="sort" aria-hidden="true">↕</span></th>
+        <th scope="col" class="number">在庫数 <span class="sort" aria-hidden="true">↕</span></th>
+        <th scope="col" class="number">有効在庫 <span class="sort" aria-hidden="true">↕</span></th>
+        <th scope="col" class="number">発注点</th>
+        <th scope="col">在庫状態</th>
+        <th scope="col">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items(); track item.id) {
+        @let canRequest = isRequestEligible(item);
+        <tr [class.discontinued-row]="item.status === 'DISCONTINUED'">
+          <td>
+            <a class="item-code" [routerLink]="['/items', item.id]">{{ item.itemCode }}</a>
+          </td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.categoryName }}</td>
+          <td>{{ item.warehouseName }} / {{ item.shelfNo }}</td>
+          <td class="number">{{ item.quantity | number }}</td>
+          <td class="number available-quantity" [class.low-quantity]="item.stockStatus !== 'IN_STOCK'">
+            {{ item.availableQuantity | quantity: item.unit }}
+          </td>
+          <td class="number">{{ item.reorderPoint | number }}</td>
+          <td>
+            <app-status-badge kind="stock" [status]="item.stockStatus" [discontinued]="item.status === 'DISCONTINUED'" />
+            @if (item.pendingRequestCount >= 1) {
+              <span class="badge pending">申請中</span>
+            }
+          </td>
+          <td>
+            <button
+              class="button request"
+              type="button"
+              [disabled]="!canRequest"
+              [attr.aria-label]="'申請 ' + item.itemCode"
+              [title]="canRequest ? '申請' : '申請できません'"
+              (click)="requestItem.emit(item)"
+            >
+              申請
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td class="empty" colspan="9">該当する備品はありません</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

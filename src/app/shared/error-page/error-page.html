@@ -1,0 +1,10 @@
+<main class="error-page">
+  @if (resolvedCode() === '403') {
+    <p class="code">403 Forbidden</p>
+    <h1>アクセス権限がありません</h1>
+  } @else {
+    <p class="code">404 Not Found</p>
+    <h1>ページが見つかりません</h1>
+  }
+  <a class="button" routerLink="/dashboard">ダッシュボードへ戻る</a>
+</main>

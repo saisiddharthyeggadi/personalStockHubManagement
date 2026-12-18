@@ -1,0 +1,59 @@
+:root {
+  --color-header-bg: #1e2a44;
+  --color-primary: #1d4f9c;
+  --color-primary-soft: #e8effb;
+  --color-page-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-border: #e3e7ee;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-text-inverse: #ffffff;
+  --color-header-subtitle: #94a3b8;
+  --color-notification-badge: #ef4444;
+  --color-avatar-bg: #3b82f6;
+  --color-warning: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-warning-contrast-text: #7c2d12;
+  --color-warning-accent-bg: #f59e0b;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fca5a5;
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-status-in-stock-bg: #dcfce7;
+  --color-status-in-stock-text: #166534;
+  --color-status-low-bg: #fef3c7;
+  --color-status-low-text: #92400e;
+  --color-status-out-bg: #fee2e2;
+  --color-status-out-text: #991b1b;
+  --color-status-discontinued-bg: #e5e7eb;
+  --color-status-discontinued-text: #4b5563;
+  --color-info: #1d4ed8;
+  --color-info-bg: #dbeafe;
+  --color-toast-success-bg: #047857;
+  --color-toast-error-bg: #b91c1c;
+  --color-toast-warning-text: #713f12;
+  --color-primary-track: rgb(29 79 156 / 20%);
+  --color-shadow: rgb(0 0 0 / 18%);
+  --header-height: 52px;
+  --sidebar-width: 204px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--color-page-bg);
+}

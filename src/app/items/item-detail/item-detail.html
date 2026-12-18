@@ -1,0 +1,42 @@
+@if (item(); as item) {
+  <app-page-header />
+
+  <section class="panel">
+    <div class="heading">
+      <div>
+        <p class="code">{{ item.itemCode }}</p>
+        <h2>{{ item.name }}</h2>
+      </div>
+      <app-status-badge
+        kind="stock"
+        [status]="item.stockStatus"
+        [discontinued]="item.status === 'DISCONTINUED'"
+      />
+    </div>
+
+    <dl class="details">
+      <div><dt>カテゴリ</dt><dd>{{ item.categoryName }}</dd></div>
+      <div><dt>倉庫</dt><dd>{{ item.warehouseName }}</dd></div>
+      <div><dt>棚番</dt><dd>{{ item.shelfNo }}</dd></div>
+      <div><dt>メーカー</dt><dd>{{ item.maker || '－' }}</dd></div>
+      <div><dt>規格</dt><dd>{{ item.spec || '－' }}</dd></div>
+      <div><dt>単価</dt><dd>¥{{ item.unitPrice | number:'1.0-0' }}</dd></div>
+      <div><dt>備考</dt><dd>{{ item.note || '－' }}</dd></div>
+    </dl>
+
+    <h3>在庫状況</h3>
+    <dl class="stock">
+      <div><dt>在庫数</dt><dd>{{ item.quantity | quantity:(item.unit?.trim() || '個') }}</dd></div>
+      <div><dt>引当数</dt><dd>{{ item.reservedQuantity | quantity:(item.unit?.trim() || '個') }}</dd></div>
+      <div><dt>有効在庫</dt><dd>{{ item.availableQuantity | quantity:(item.unit?.trim() || '個') }}</dd></div>
+    </dl>
+
+    <div class="actions">
+      <button type="button" class="button primary">出庫申請</button>
+      <button type="button" class="button">入庫</button>
+      <button type="button" class="button">編集</button>
+      <button type="button" class="button">削除</button>
+      <button type="button" class="button" routerLink="/items">一覧へ戻る</button>
+    </div>
+  </section>
+}

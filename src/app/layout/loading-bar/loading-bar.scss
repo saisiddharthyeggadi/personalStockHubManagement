@@ -1,0 +1,32 @@
+:host {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  z-index: 30;
+  display: block;
+  width: 100%;
+}
+
+.track {
+  height: 3px;
+  overflow: hidden;
+  background: var(--color-primary-track);
+}
+
+.bar {
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: var(--color-primary);
+  animation: loading 1.2s ease-in-out infinite;
+}
+
+@keyframes loading {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(280%);
+  }
+}

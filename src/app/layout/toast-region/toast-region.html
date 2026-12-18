@@ -1,0 +1,15 @@
+<section class="toast-region" aria-label="通知" aria-live="polite">
+  @for (toast of toastService.messages(); track toast.id) {
+    <article class="toast" [class]="toast.kind" role="status">
+      <span class="message">
+        @if (toast.messageId) {
+          <strong>{{ toast.messageId }}</strong>
+        }
+        {{ toast.text }}
+      </span>
+      <button type="button" aria-label="通知を閉じる" (click)="toastService.dismiss(toast.id)">
+        ×
+      </button>
+    </article>
+  }
+</section>
